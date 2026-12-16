@@ -62,8 +62,13 @@ contract trycatch {
             console.log("error occured with this reason: ", reason);
         } catch (bytes memory lowLevelData) {  // 处理任意错误，包含自定义错误和没有消息字符串的错误。
             if (lowLevelData.length == 0) {
-                console.log("revert without a message occured");
-            } 
+                // x==3: null revert, lowLevelData length is 0
+                console.log("revert without a message occurred");
+            } else if (lowLevelData.length == 4 && bytes4(lowLevelData) == Zero.selector) {
+                // x==0: custom error Zero(), lowLevelData length is 4, because the reverted data is 4 byte function selector + 0 byte encoded arguments
+                console.log("revert Zero error occurred");
+            }
+            // you can get errBytes to find the error reason(errBytes length is 0 or 4)
             errBytes = lowLevelData;
             console.log("anyother error");
         }
