@@ -99,12 +99,12 @@ contract TryCatchOnError {
                 y = result;
             } catch Error(string memory reason) { 
                 console.log("catch then throw");
-                revert();
+                revert(); // throw a new error
             } catch {
             }
         } else if (cases == 2 ) { // throw panic but only catch reason error
-            try this.myFunc(2) {  // throw panic
-            } catch Error(string memory reason) {   // catch reason error
+            try this.myFunc(2) {  // throw panic, but catch reason error, mismatch will lead to an error
+            } catch Error(string memory reason) {
             }
         } else if (cases == 4 ) { // set custom gas: 50000
             try this.myFunc(4) returns (uint result) {
