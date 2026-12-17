@@ -2,10 +2,12 @@ pragma solidity ^0.8.0;
 import "hardhat/console.sol";
 
 /**
+ * 测试目标：
  * 根据 Solidity 官方文档，内置的Error(string)和Panic(uint256)有着明确的分工：
  * 1.Error(string)：用于跨合约调用出现的“常规”的错误。这类错误通常是可预见的，例如用户输入无效、外部调用失败或余额不足等。Error 异常通常由 require 或 revert 语句触发，并可以选择性地携带一个 string 类型的错误信息。。
  * 2.Panic(uint256)：用于“无错误的代码中不应该出现”的错误。这类错误被视为合约内部的严重故障或 bug，比如算术溢出、数组越界或除以零。Panic 异常主要通过 assert 函数或编译器在特定情况下的自动检查产生。它会携带一个 uint256 类型的错误码，用于精确指示错误的种类。
  *
+ * Test Objective:
  * According to the official Solidity documentation, the built-in `Error(string)` and `Panic(uint256)` serve distinct purposes:
  * 1.`Error(string)`: Used for cross-contract calls. These errors are generally foreseeable—for instance, invalid user input, a failed external call, or insufficient balance. They are typically triggered by `require` statements.
  * 2.`Panic(uint256)`: Used for errors that "should never occur in bug-free code." These represent serious internal failures or bugs within a contract, such as arithmetic overflows, out-of-bounds array access, or division by zero. They are typically triggered by `assert` statements or checks automatically inserted by the compiler.
@@ -14,7 +16,7 @@ interface ICounter {
     function count() external;
 }
 
-contract trycatch {
+contract TryCatchOnError {
     uint public y; 
     error Zero();
 
@@ -65,6 +67,7 @@ contract trycatch {
                 // x==3: null revert, lowLevelData length is 0
                 console.log("revert without a message occurred");
             } else if (lowLevelData.length == 4 && bytes4(lowLevelData) == Zero.selector) {
+                // "0": "bytes: 0xf4560403"
                 // x==0: custom error Zero(), lowLevelData length is 4, because the reverted data is 4 byte function selector + 0 byte encoded arguments
                 console.log("revert Zero error occurred");
             }

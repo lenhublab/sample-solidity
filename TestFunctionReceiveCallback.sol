@@ -5,7 +5,7 @@ pragma solidity ^0.8.0;
  * receive: The fallback() function will be executed when a contract receives a transfer.
  * callback: The fallback() function will be executed when a function call does not match functions specified in a contract.
  */
-contract testFunctionReceiveCallback {
+contract TestFunctionReceiveCallback {
 
     uint public called ;
     uint public deposited ;

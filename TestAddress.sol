@@ -4,8 +4,9 @@ pragma solidity ^0.8.0;
 import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Address.sol";
 
 /**
- * test address type: https://docs.soliditylang.org/en/v0.9.0/types.html#address
+ * Test Objective:
  *
+ * Refer to address type: https://docs.soliditylang.org/en/v0.9.0/types.html#address
  * The address type comes in two largely identical flavors:
  * 1. address: Holds a 20 byte value (size of an Ethereum address).
  * 2. address payable: Same as address, but with the additional members transfer and send.
@@ -19,7 +20,7 @@ import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contr
  * 2. Once deployed, call the `testTransfer()` function, providing the recipient's address as the input parameter;
  * 3. You can call the `balance()` function both before and after executing `testTransfer()` to check the balance, which will allow you to verify the result.
  */
-contract testAddress {
+contract TestAddress {
 
   constructor() payable {
 
